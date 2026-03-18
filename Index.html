@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mani - The German Shepherd | Dog Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .paw-print {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .bone-icon {
+            animation: wiggle 2s ease-in-out infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        
+        .gallery-img {
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .skill-bar {
+            animation: fillBar 2s ease-out forwards;
+        }
+        
+        @keyframes fillBar {
+            from { width: 0%; }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            animation: heartFloat 4s ease-in infinite;
+        }
+        
+        @keyframes heartFloat {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-paw text-3xl text-orange-500 bone-icon"></i>
+                <span class="text-2xl font-bold gradient-text">Mani</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-orange-500 font-semibold transition">Home</a>
+                <a href="#about" class="text-gray-700 hover:text-orange-500 font-semibold transition">About</a>
+                <a href="#skills" class="text-gray-700 hover:text-orange-500 font-semibold transition">Skills</a>
+                <a href="#gallery" class="text-gray-700 hover:text-orange-500 font-semibold transition">Gallery</a>
+                <a href="#contact" class="text-gray-700 hover:text-orange-500 font-semibold transition">Contact</a>
+            </div>
+            <button class="md:hidden text-2xl text-gray-700" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="flex flex-col p-4 space-y-3">
+                <a href="#home" class="text-gray-700 hover:text-orange-500 font-semibold">Home</a>
+                <a href="#about" class="text-gray-700 hover:text-orange-500 font-semibold">About</a>
+                <a href="#skills" class="text-gray-700 hover:text-orange-500 font-semibold">Skills</a>
+                <a href="#gallery" class="text-gray-700 hover:text-orange-500 font-semibold">Gallery</a>
+                <a href="#contact" class="text-gray-700 hover:text-orange-500 font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-10 text-9xl text-white paw-print" style="animation-delay: 0s;">🐾</div>
+            <div class="absolute top-40 right-20 text-8xl text-white paw-print" style="animation-delay: 0.5s;">🐾</div>
+            <div class="absolute bottom-20 left-1/4 text-7xl text-white paw-print" style="animation-delay: 1s;">🐾</div>
+            <div class="absolute bottom-40 right-10 text-6xl text-white paw-print" style="animation-delay: 1.5s;">🐾</div>
+        </div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="mb-8">
+                <div class="w-48 h-48 mx-auto bg-white rounded-full p-2 shadow-2xl mb-6 transform hover:scale-110 transition duration-500">
+                    <div class="w-full h-full bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-8xl">
+                        🐕
+                    </div>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight">
+                Hi, I'm <span class="text-orange-400">Mani</span>! 🐾
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-100 mb-8 font-light">
+                German Shepherd | 1 Year Old | Professional Good Boy
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#about" class="bg-orange-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-orange-600 transform hover:scale-105 transition shadow-lg flex items-center space-x-2">
+                    <span>Know Me Better</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+            
+            <div class="mt-12 flex justify-center space-x-8 text-white">
+                <div class="text-center">
+                    <div class="text-3xl font-bold">365+</div>
+                    <div class="text-sm opacity-80">Days of Cuteness</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold">∞</div>
+                    <div class="text-sm opacity-80">Tail Wags</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold">100%</div>
+                    <div class="text-sm opacity-80">Good Boy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">About Me 🦴</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-orange-100 to-yellow-100 p-8 rounded-3xl shadow-lg card-hover">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-id-card text-orange-500 mr-3"></i>
+                            Basic Info
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center"><span class="font-semibold w-32">Name:</span> Mani (मणि)</li>
+                            <li class="flex items-center"><span class="font-semibold w-32">Breed:</span> German Shepherd (जर्मन शेफर्ड)</li>
+                            <li class="flex items-center"><span class="font-semibold w-32">Age:</span> 1 Year Old (1 साल)</li>
+                            <li class="flex items-center"><span class="font-semibold w-32">Gender:</span> Male</li>
+                            <li class="flex items-center"><span class="font-semibold w-32">Color:</span> Black & Tan</li>
+                            <li class="flex items-center"><span class="font-semibold w-32">Weight:</span> 30-35 kg</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-blue-100 to-purple-100 p-8 rounded-3xl shadow-lg card-hover">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-heart text-red-500 mr-3"></i>
+                            Personality
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Main ek loyal, intelligent aur protective German Shepherd hoon! Mujhe apne family ke saath time spend karna pasand hai. 
+                            Main bohot active hoon aur roz walk pe jaana pasand karta hoon. 🎾
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-orange-500 text-white p-6 rounded-2xl text-center card-hover">
+                        <i class="fas fa-bone text-4xl mb-3"></i>
+                        <h4 class="font-bold text-lg">Food Lover</h4>
+                        <p class="text-sm opacity-90">Chicken & Treats 🍗</p>
+                    </div>
+                    <div class="bg-blue-500 text-white p-6 rounded-2xl text-center card-hover">
+                        <i class="fas fa-running text-4xl mb-3"></i>
+                        <h4 class="font-bold text-lg">Active</h4>
+                        <p class="text-sm opacity-90">Loves Running 🏃</p>
+                    </div>
+                    <div class="bg-green-500 text-white p-6 rounded-2xl text-center card-hover">
+                        <i class="fas fa-brain text-4xl mb-3"></i>
+                        <h4 class="font-bold text-lg">Smart</h4>
+                        <p class="text-sm opacity-90">Quick Learner 🎓</p>
+                    </div>
+                    <div class="bg-purple-500 text-white p-6 rounded-2xl text-center card-hover">
+                        <i class="fas fa-shield-alt text-4xl mb-3"></i>
+                        <h4 class="font-bold text-lg">Protective</h4>
+                        <p class="text-sm opacity-90">Family Guard 🛡️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">My Skills 🎯</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600">Dekho main kya-kya kar sakta hoon!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl">🎾</span>
+                        <span class="text-3xl font-bold text-orange-500">95%</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Fetch Master</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-orange-500 h-3 rounded-full skill-bar" style="width: 95%"></div>
+                    </div>
+                    <p class="text-gray-600 mt-3 text-sm">Ball ko pakadna aur wapas laana - ye toh mera favorite game hai!</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl">🐕</span>
+                        <span class="text-3xl font-bold text-blue-500">90%</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Sit & Stay</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-blue-500 h-3 rounded-full skill-bar" style="width: 90%"></div>
+                    </div>
+                    <p class="text-gray-600 mt-3 text-sm">Basic commands perfect hain! Treats dekh ke aur bhi achha perform karta hoon.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl">🏠</span>
+                        <span class="text-3xl font-bold text-green-500">100%</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">House Guard</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-green-500 h-3 rounded-full skill-bar" style="width: 100%"></div>
+                    </div>
+                    <p class="text-gray-600 mt-3 text-sm">Ghar ki suraksha meri zimmedari! Strangers se alert rehta hoon.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl">🤝</span>
+                        <span class="text-3xl font-bold text-purple-500">85%</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Paw Shake</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-purple-500 h-3 rounded-full skill-bar" style="width: 85%"></div>
+                    </div>
+                    <p class="text-gray-600 mt-3 text-sm">Haath milana ata hai! Friendly greeting ke liye perfect.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl">🦴</span>
+                        <span class="text-3xl font-bold text-red-500">80%</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Treat Catcher</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-red-500 h-3 rounded-full skill-bar" style="width: 80%"></div>
+                    </div>
+                    <p class="text-gray-600 mt-3 text-sm">Hawa mein treats pakadna! Accuracy improving hai roz.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-lg card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl">😴</span>
+                        <span class="text-3xl font-bold text-indigo-500">99%</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Power Naps</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-indigo-500 h-3 rounded-full skill-bar" style="width: 99%"></div>
+                    </div>
+                    <p class="text-gray-600 mt-3 text-sm">Sona toh meri expertise! Kahi bhi, kabhi bhi so sakta hoon.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Photo Gallery 📸</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600">Mere cute moments dekhiye!</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer" onclick="openModal('🐕', 'Mera first photo!')">
+                    <div class="bg-gradient-to-br from-orange-300 to-orange-500 aspect-square flex items-center justify-center text-8xl gallery-img">
+                        🐕
+                    </div>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white font-bold">Puppy Days 🐾</span>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer" onclick="openModal('🦴', 'Bone time!')">
+                    <div class="bg-gradient-to-br from-yellow-300 to-yellow-500 aspect-square flex items-center justify-center text-8xl gallery-img">
+                        🦴
+                    </div>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white font-bold">Favorite Bone 🦴</span>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer" onclick="openModal('🎾', 'Play time!')">
+                    <div class="bg-gradient-to-br from-green-300 to-green-500 aspect-square flex items-center justify-center text-8xl gallery-img">
+                        🎾
+                    </div>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white font-bold">Ball Play 🎾</span>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer" onclick="openModal('🏠', 'Home sweet home')">
+                    <div class="bg-gradient-to-br from-blue-300 to-blue-500 aspect-square flex items-center justify-center text-8xl gallery-img">
+                        🏠
+                    </div>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white font-bold">At Home 🏠</span>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer" onclick="openModal('🌳', 'Park time!')">
+                    <div class="bg-gradient-to-br from-green-400 to-emerald-600 aspect-square flex items-center justify-center text-8xl gallery-img">
+                        🌳
+                    </div>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white font-bold">Park Days 🌳</span>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer" onclick="openModal('🛁', 'Bath time!')">
+                    <div class="bg-gradient-to-br from-cyan-300 to-blue-400 aspect-square flex items-center justify-center text-8xl gallery-img">
+                        🛁
+                    </div>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white font-bold">Bath Time 🛁</span>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer" onclick="openModal('😴', 'Nap time!')">
+                    <div class="bg-gradient-to-br from-purple-300 to-purple-500 aspect-square flex items-center justify-center text-8xl gallery-img">
+                        😴
+                    </div>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white font-bold">Sleepy Mode 😴</span>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer" onclick="openModal('❤️', 'Love!')">
+                    <div class="bg-gradient-to-br from-red-300 to-pink-500 aspect-square flex items-center justify-center text-8xl gallery-img">
+                        ❤️
+                    </div>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white font-bold">Love ❤️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Routine -->
+    <section class="py-20 bg-gradient-to-r from-orange-50 to-yellow-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">My Daily Routine ⏰</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="flex items-center bg-white p-6 rounded-2xl shadow-md card-hover">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-2xl mr-6">🌅</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-800">6:00 AM - Morning Walk</h3>
+                        <p class="text-gray-600">Subah ki freshness aur thodi exercise!</p>
+                    </div>
+                    <span class="text-orange-500 font-bold">30 min</span>
+                </div>
+                
+                <div class="flex items-center bg-white p-6 rounded-2xl shadow-md card-hover">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center text-2xl mr-6">🍗</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-800">8:00 AM - Breakfast</h3>
+                        <p class="text-gray-600">Healthy khaana - chicken, rice aur veggies!</p>
+                    </div>
+                    <span class="text-orange-500 font-bold">Yummy!</span>
+                </div>
+                
+                <div class="flex items-center bg-white p-6 rounded-2xl shadow-md card-hover">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-2xl mr-6">😴</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-800">10:00 AM - Nap Time</h3>
+                        <p class="text-gray-600">Thoda rest karna bhi zaroori hai!</p>
+                    </div>
+                    <span class="text-orange-500 font-bold">2 hours</span>
+                </div>
+                
+                <div class="flex items-center bg-white p-6 rounded-2xl shadow-md card-hover">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-2xl mr-6">🎾</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-800">4:00 PM - Play Time</h3>
+                        <p class="text-gray-600">Ball khechna, running aur masti!</p>
+                    </div>
+                    <span class="text-orange-500 font-bold">Fun!</span>
+                </div>
+                
+                <div class="flex items-center bg-white p-6 rounded-2xl shadow-md card-hover">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-2xl mr-6">🌙</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-800">8:00 PM - Dinner & Sleep</h3>
+                        <p class="text-gray-600">Raat ka khaana aur phir deep sleep!</p>
+                    </div>
+                    <span class="text-orange-500 font-bold">Good Night!</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-800 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Contact Mani 📞</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-400">Mere owner se baat karein!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div class="space-y-6">
+                    <div class="bg-gray-700 p-6 rounded-2xl flex items-center space-x-4 card-hover">
+                        <div class="w-14 h-14 bg-orange-500 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Owner</h4>
+                            <p class="text-gray-300">Mere papa/mummy se baat karein!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-700 p-6 rounded-2xl flex items-center space-x-4 card-hover">
+                        <div class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Location</h4>
+                            <p class="text-gray-300">India (Ghar pe available hoon!)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-700 p-6 rounded-2xl flex items-center space-x-4 card-hover">
+                        <div class="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Best Time to Meet</h4>
+                            <p class="text-gray-300">Evening 4-6 PM (Play time!)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-700 p-8 rounded-3xl">
+                    <h3 class="text-2xl font-bold mb-6">Send a Message to Mani 🐾</h3>
+                    <form onsubmit="handleSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Aapka Naam</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg bg-gray-600 border border-gray-500 text-white focus:border-orange-500 focus:outline-none transition" placeholder="Enter your name" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Message for Mani</label>
+                            <textarea class="w-full px-4 py-3 rounded-lg bg-gray-600 border border-gray-500 text-white focus:border-orange-500 focus:outline-none transition h-32" placeholder="Mani ke liye kuch likhiye..." required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-orange-500 text-white py-4 rounded-lg font-bold text-lg hover:bg-orange-600 transform hover:scale-105 transition">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message 🐕
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <p class="text-gray-400 mb-4">Follow Mani on Social Media!</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-xl hover:bg-blue-700 transition transform hover:scale-110">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-pink-600 rounded-full flex items-center justify-center text-xl hover:bg-pink-700 transition transform hover:scale-110">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center text-xl hover:bg-red-700 transition transform hover:scale-110">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-xl hover:bg-green-600 transition transform hover:scale-110">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 text-center">
+        <div class="container mx-auto px-6">
+            <p class="text-2xl mb-4">🐾 Mani - The German Shepherd 🐾</p>
+            <p class="text-gray-400">Made with ❤️ for my furry friend</p>
+            <p class="text-gray-500 text-sm mt-4">© 2026 Mani. All treats reserved! 🦴</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="imageModal" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4" onclick="closeModal()">
+        <div class="bg-white rounded-3xl p-8 max-w-md text-center transform scale-100 transition" onclick="event.stopPropagation()">
+            <div id="modalIcon" class="text-9xl mb-4"></div>
+            <h3 id="modalTitle" class="text-2xl font-bold text-gray-800 mb-2"></h3>
+            <p class="text-gray-600 mb-6">Mani ka cute moment! 🐕</p>
+            <button onclick="closeModal()" class="bg-orange-500 text-white px-6 py-3 rounded-full font-bold hover:bg-orange-600 transition">
+                Close <i class="fas fa-times ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Modal Functions
+        function openModal(icon, title) {
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('imageModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.add('hidden');
+        }
+
+        // Form Submit
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you! Aapka message Mani tak pahunch gaya! 🐕❤️');
+            e.target.reset();
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Floating Hearts Animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-hearts text-2xl';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 2000);
+
+        // Scroll Animation for Skill Bars
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fillBar 2s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-bar').forEach(bar => {
+            observer.observe(bar);
+        });
+    </script>
+</body>
+</html>
